@@ -1,6 +1,7 @@
 import math
 import pytest
 from pricer.black_scholes import price, delta, gamma, vega
+from pricer.monte_carlo import mc_price
 
 S, K, T, r, sigma = 100, 105, 1, 0.05, 0.2
 
@@ -46,4 +47,14 @@ def test_vega():
     down = price(S, K, T, r, sigma - h, "put")
     estimate = (up - down)/ (2 * h)
     assert vega(S, K, T, r, sigma) == pytest.approx(estimate, abs = 1e-3)
+
+# Tests for Monte Carlo
+def test_mc_call():
+    estimate, std_error = mc_price(S, K, T, r, sigma, 100000, "call", seed=42)
+    exact = price(S, K, T, r, sigma, "call")
+    assert estimate == pytest.approx(exact, abs = 3 * std_error)
     
+def test_mc_put():
+    estimate, std_error = mc_price(S, K, T, r, sigma, 100000, "put", seed=42)
+    exact = price(S, K, T, r, sigma, "put")
+    assert estimate == pytest.approx(exact, abs = 3 * std_error)
