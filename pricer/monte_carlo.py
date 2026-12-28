@@ -2,6 +2,9 @@ import numpy as np
 import math
 
 def mc_price(S, K, T, r, sigma, n_paths, kind = "call", seed = None):
+    if S <= 0 or K <= 0 or T <= 0 or sigma <= 0:
+        raise ValueError("S, K, T, and sigma must be strictly positive")
+
     rng = np.random.default_rng(seed)
     z_values = rng.standard_normal(n_paths)
     
@@ -19,6 +22,9 @@ def mc_price(S, K, T, r, sigma, n_paths, kind = "call", seed = None):
     return np.mean(payoff), std_error
 
 def mc_price_antithetic(S, K, T, r, sigma, n_paths, kind = "call", seed = None):
+    if S <= 0 or K <= 0 or T <= 0 or sigma <= 0:
+        raise ValueError("S, K, T, and sigma must be strictly positive")
+
     n_pairs = n_paths // 2
     
     rng = np.random.default_rng(seed)
@@ -51,6 +57,9 @@ def percentage_reduction_with_antithetic(S, K, T, r, sigma, n_paths, kind = "cal
     print((1 - se_anti / se_plain) * 100, "% reduction")
 
 def mc_price_control(S, K, T, r, sigma, n_paths, kind = "call", seed = None):
+    if S <= 0 or K <= 0 or T <= 0 or sigma <= 0:
+        raise ValueError("S, K, T, and sigma must be strictly positive")
+
     rng = np.random.default_rng(seed)
     z_values = rng.standard_normal(n_paths)
     

@@ -8,7 +8,7 @@ def d1d2(S, K, T, r, sigma):
 
 def price(S, K, T, r, sigma, kind = "call"):
     if S <= 0 or K <= 0 or T <= 0 or sigma <= 0:
-        raise ValueError("S, K, T, or sigma must be strictly positive")
+        raise ValueError("S, K, T, and sigma must be strictly positive")
     else:
         d1, d2 = d1d2(S, K, T, r, sigma)
         if kind == "call":
@@ -23,7 +23,7 @@ def price(S, K, T, r, sigma, kind = "call"):
 def delta(S, K, T, r, sigma, kind = "call"):
   
     if S <= 0 or K <= 0 or T <= 0 or sigma <= 0:
-        raise ValueError("S, K, T, or sigma must be strictly positive")
+        raise ValueError("S, K, T, and sigma must be strictly positive")
       
     d1, d2 = d1d2(S, K, T, r, sigma)
     if kind == "call":
@@ -35,7 +35,7 @@ def delta(S, K, T, r, sigma, kind = "call"):
 
 def gamma(S, K, T, r, sigma):
     if S <= 0 or K <= 0 or T <= 0 or sigma <= 0:
-        raise ValueError("S, K, T, or sigma must be strictly positive")
+        raise ValueError("S, K, T, and sigma must be strictly positive")
       
     d1, d2 = d1d2(S, K, T, r, sigma)
     
@@ -43,7 +43,7 @@ def gamma(S, K, T, r, sigma):
 
 def vega(S, K, T, r, sigma):
     if S <= 0 or K <= 0 or T <= 0 or sigma <= 0:
-        raise ValueError("S, K, T, or sigma must be strictly positive")
+        raise ValueError("S, K, T, and sigma must be strictly positive")
       
     d1, d2 = d1d2(S, K, T, r, sigma)
 

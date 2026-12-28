@@ -2,6 +2,7 @@ import math
 import pytest
 from pricer.black_scholes import price, delta, gamma, vega
 from pricer.monte_carlo import mc_price, mc_price_antithetic, mc_price_control
+from pricer.implied_vol import implied_vol
 
 S, K, T, r, sigma = 100, 105, 1, 0.05, 0.2
 
@@ -89,3 +90,17 @@ def test_variance_reduction():
     _, se_control = mc_price_control(S, K, T, r, sigma, 100000, "call", seed=42)
     assert se_control < se_anti < se_plain
     
+# Tests for Implied Volatility
+
+def test_implied_vol_call():
+    market_price = price(S, K, T, r, 0.2, "call")
+    assert implied_vol(market_price, S, K, T, r, "call") == pytest.approx(0.2, abs=1e-6)
+
+def test_implied_vol_put():
+    market_price = price(S, K, T, r, 0.2, "put")
+    assert implied_vol(market_price, S, K, T, r, "put") == pytest.approx(0.2, abs=1e-6)
+
+def test_impossible_price():
+    with pytest.raises(ValueError):
+        implied_vol(101, S, K, T, r, "call")
+        
