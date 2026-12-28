@@ -1,7 +1,7 @@
 import math
 import pytest
 from pricer.black_scholes import price, delta, gamma, vega
-from pricer.monte_carlo import mc_price, mc_price_antithetic
+from pricer.monte_carlo import mc_price, mc_price_antithetic, mc_price_control
 
 S, K, T, r, sigma = 100, 105, 1, 0.05, 0.2
 
@@ -71,3 +71,21 @@ def test_mc_antithetic_put():
     exact = price(S, K, T, r, sigma, "put")
     assert estimate == pytest.approx(exact, abs=3 * std_error)
 
+# Tests for Monte Carlo Control
+
+def test_mc_control_call():
+    estimate, std_error = mc_price_control(S, K, T, r, sigma, 100000, "call", seed=42)
+    exact = price(S, K, T, r, sigma, "call")
+    assert estimate == pytest.approx(exact, abs=3 * std_error)
+    
+def test_mc_control_put():
+    estimate, std_error = mc_price_control(S, K, T, r, sigma, 100000, "put", seed=42)
+    exact = price(S, K, T, r, sigma, "put")
+    assert estimate == pytest.approx(exact, abs=3 * std_error)
+    
+def test_variance_reduction():
+    _, se_plain = mc_price(S, K, T, r, sigma, 100000, "call", seed=42)
+    _, se_anti = mc_price_antithetic(S, K, T, r, sigma, 100000, "call", seed=42)
+    _, se_control = mc_price_control(S, K, T, r, sigma, 100000, "call", seed=42)
+    assert se_control < se_anti < se_plain
+    
